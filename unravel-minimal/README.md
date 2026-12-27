@@ -1,22 +1,25 @@
-# Minimal Layout Review v0.1
+# Unravel Gray — Minimal Layout Review v0.1
 
-This is a small, reversible Code - OSS downstream review branch pinned to upstream `1.151.1` (`5333c1dd678257d8b3d71cbd683e0923ad2d3d0d`). The default branch remains an upstream mirror. No Microsoft proprietary branding, service endpoints, or extension credentials are copied.
+A thin Code - OSS downstream review branch pinned to upstream `1.151.1` (`5333c1dd678257d8b3d71cbd683e0923ad2d3d0d`). The default branch stays an upstream mirror. No proprietary Microsoft service endpoints, binaries, assets or credentials are distributed here.
 
-## Scope
+## Approved visual direction
 
-The workbench patch changes five default values only: primary sidebar right, activity bar hidden, secondary sidebar hidden, layout control hidden, and empty-editor tips hidden. Existing values can be overridden using normal user settings; no commands or views are removed, and dedicated agents-window defaults remain unchanged. The optional `settings.json` preset adds appearance and editor-density choices. Apply it only to a separate profile or merge the keys manually; do not replace an existing settings file.
+A readable Zed-inspired layout: primary Explorer on the right, compact visible Activity Bar, secondary sidebar hidden by default, bottom panel when requested, search and layout controls retained, status bar visible and no empty-editor tips. No views or commands are removed. Dedicated agents-window settings remain unchanged.
 
-## Recovering views
+`Unravel Gray` is a new default dark theme derived from the existing Dark Modern theme. Core background values are editor `#282C33`, panels `#2F343E`, title/status `#3B414D`, borders `#444955`; the rest of the palette supports contrast and readable controls. Existing upstream themes remain selectable. Legacy theme IDs still map to the original Dark 2026 and Light 2026. The matching initial paint colors are updated to reduce the first-window flash. The optional `settings.json` preset applies the same layout/colors to an official VS Code profile without altering its built-in theme. Merge only approved keys into a separate profile; never replace personal settings.
 
-Use Ctrl+Shift+P (Command Palette), Ctrl+Shift+E (Explorer), Ctrl+Shift+F (Search), Ctrl+Shift+G (Source Control), Ctrl+Shift+X (Extensions), and Ctrl+` (Terminal). View > Appearance restores hidden controls. The preset uses the built-in Dark Modern theme and requires no theme extension. Use Alt to reveal the menu in the preset.
+## Recover views
 
-## Update and acceptance
+Use Ctrl+Shift+P (Command Palette), Ctrl+Shift+E (Explorer), Ctrl+Shift+F (Search), Ctrl+Shift+G (Source Control), Ctrl+Shift+X (Extensions), and Ctrl+` (Terminal). View > Appearance restores hidden panes; Alt opens the menu when using the preset.
 
-1. Keep `main` synchronized with the upstream fork; create a fresh review branch from the next upstream stable tag.
-2. Cherry-pick the small layout-default patch and this optional preset. Resolve any conflicts only in the explicitly changed defaults; do not replace newer upstream code.
-3. Use upstream development and build instructions for the target tag. Run relevant layout/configuration tests, then a clean Windows launch with a synthetic workspace; verify editor, Explorer, Search, Git, Terminal, command palette, settings reset, and extension compatibility. Check the package/version/hash before delivering.
-4. Compare actual screenshots at matched size with the reference. Require human approval before a downstream release or replacement of an existing editor.
+## Upstream updates and acceptance
 
-The current local layout experiment used an isolated copy of the installed Microsoft VS Code 1.151.0 with a settings preset, not a compiled downstream binary. The 1.151.1 source patch is a review candidate; no compiled fork or package has been verified yet. No proprietary marketplace service access is assumed for Code - OSS; use compatible, correctly licensed extension sources.
+1. Synchronize the fork's `main` with upstream. Create a fresh review branch from the next stable tag and replay only the downstream commits; resolve conflicts narrowly.
+2. Use the exact Node and pnpm versions specified by the tag and the upstream Windows C/C++ build prerequisites. Do not bypass version checks or use incompatible packages. Run `node --test unravel-minimal/verify-layout.mjs` and the upstream theme/layout tests after building.
+3. Launch the actual downstream package with a fresh synthetic workspace; confirm theme, contrast, resizable views, command palette, Explorer, search, Git, Terminal and recovery controls. Check package version/hash, signature status, and properly licensed extension compatibility. Compare real screenshot(s) against the approved reference; no release or editor replacement until reviewed.
+
+## Evidence boundary
+
+The live layout preview was configured in a physically separate copy of the already installed official VS Code 1.151.0. The current selected 1.151.1 source patch passes four focused static assertions; this is not the downstream binary, full upstream test suite or packaging acceptance. No native Windows fork build has yet been verified. The fork does not claim or assume access to the proprietary Visual Studio Marketplace.
 
 Upstream reference: https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code

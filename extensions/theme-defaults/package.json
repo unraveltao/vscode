@@ -26,6 +26,12 @@
         "path": "./themes/2026-dark.json"
       },
       {
+        "id": "Unravel Gray",
+        "label": "Unravel Gray",
+        "uiTheme": "vs-dark",
+        "path": "./themes/unravel_gray.json"
+      },
+      {
         "id": "Dark+",
         "label": "%darkPlusColorThemeLabel%",
         "uiTheme": "vs-dark",
