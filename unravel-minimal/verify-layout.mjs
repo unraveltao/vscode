@@ -43,9 +43,29 @@ test('reference palette matches preset and first-window background colors', () =
   }
 });
 test('portable preset preserves discoverability', () => {
-  assert.equal(settings['window.commandCenter'],true);
+  assert.equal(settings['window.commandCenter'],false);
+  assert.equal(settings['workbench.navigationControl.enabled'],false);
+  assert.equal(settings['workbench.layoutControl.type'],'menu');
+  assert.equal(settings['chat.agentsControl.enabled'],'hidden');
   assert.equal(settings['workbench.layoutControl.enabled'],true);
   assert.equal(settings['workbench.statusBar.visible'],true);
   assert.equal(settings['workbench.activityBar.compact'],true);
   assert.equal(settings['editor.minimap.enabled'],false);
+});
+
+test('compact titlebar uses actual command palette action and retains Chat', () => {
+  const titlebar=read('src/vs/workbench/browser/parts/titlebar/titlebarActions.ts');
+  const chat=read('src/vs/workbench/contrib/chat/browser/agentSessions/experiments/agentSessionsExperiments.contribution.ts');
+  const quick=read('src/vs/workbench/contrib/quickaccess/browser/commandsQuickAccess.ts');
+  assert.match(titlebar,/id: 'workbench.action.showCommands'.*icon: Codicon.search/);
+  assert.match(titlebar,/group: TitleBarLeadingActionsGroup/);
+  assert.match(quick,/static readonly ID = 'workbench.action.showCommands'/);
+  assert.match(chat,/command: 'workbench.action.chat.toggle'/);
+  assert.match(chat,/StatusbarAlignment.LEFT/);
+});
+test('Agent-specific palette shares Editor gray', () => {
+  assert.equal(theme.colors['agents.background'],'#282C33');
+  assert.equal(theme.colors['agentsPanel.background'],'#2F343E');
+  assert.equal(theme.colors['agentsGradient.tintColor'],'#3B414D');
+  assert.equal(theme.colors['agentsChatInput.background'],'#282C33');
 });

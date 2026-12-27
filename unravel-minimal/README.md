@@ -4,13 +4,13 @@ A thin Code - OSS downstream review branch pinned to upstream `1.151.1` (`5333c1
 
 ## Approved visual direction
 
-A readable Zed-inspired layout: primary Explorer on the right, compact visible Activity Bar, secondary sidebar hidden by default, bottom panel when requested, search and layout controls retained, status bar visible and no empty-editor tips. No views or commands are removed. Dedicated agents-window settings remain unchanged.
+A readable Zed-inspired layout: primary Explorer on the right, compact visible Activity Bar, secondary sidebar hidden by default, bottom panel when requested, a compact Command Palette button instead of the wide Command Center, one layout menu, status bar visible and no empty-editor tips. Chat is relocated to a status bar affordance in the minimal editor; dedicated Agents layout and commands remain intact.
 
-`Unravel Gray` is a new default dark theme derived from the existing Dark Modern theme. Core background values are editor `#282C33`, panels `#2F343E`, title/status `#3B414D`, borders `#444955`; the rest of the palette supports contrast and readable controls. Existing upstream themes remain selectable. Legacy theme IDs still map to the original Dark 2026 and Light 2026. The matching initial paint colors are updated to reduce the first-window flash. The optional `settings.json` preset applies the same layout/colors to an official VS Code profile without altering its built-in theme. Merge only approved keys into a separate profile; never replace personal settings.
+`Unravel Gray` is a new default dark theme derived from the existing Dark Modern theme. Core background values are editor `#282C33`, panels `#2F343E`, title/status `#3B414D`, borders `#444955`; the rest of the palette supports contrast and readable controls. The same editor and panel colors also apply to the dedicated Agents window using its explicit registered color tokens. Existing upstream themes remain selectable. Legacy theme IDs still map to the original Dark 2026 and Light 2026. The matching initial paint colors are updated to reduce the first-window flash. The optional `settings.json` preset applies the same layout/colors to an official VS Code profile without altering its built-in theme. Merge only approved keys into a separate profile; never replace personal settings.
 
 ## Recover views
 
-Use Ctrl+Shift+P (Command Palette), Ctrl+Shift+E (Explorer), Ctrl+Shift+F (Search), Ctrl+Shift+G (Source Control), Ctrl+Shift+X (Extensions), and Ctrl+` (Terminal). View > Appearance restores hidden panes; Alt opens the menu when using the preset.
+Use the magnifier at the editor title bar or Ctrl+Shift+P (Command Palette), Ctrl+P (Quick Open), Ctrl+Shift+E (Explorer), Ctrl+Shift+F (Search), Ctrl+Shift+G (Source Control), Ctrl+Shift+X (Extensions), and Ctrl+` (Terminal). View > Appearance restores hidden panes; Alt opens the menu when using the preset.
 
 ## Upstream updates and acceptance
 
@@ -20,6 +20,6 @@ Use Ctrl+Shift+P (Command Palette), Ctrl+Shift+E (Explorer), Ctrl+Shift+F (Searc
 
 ## Evidence boundary
 
-The live layout preview was configured in a physically separate copy of the already installed official VS Code 1.151.0. The current selected 1.151.1 source patch passes four focused static assertions; this is not the downstream binary, full upstream test suite or packaging acceptance. No native Windows fork build has yet been verified. The fork does not claim or assume access to the proprietary Visual Studio Marketplace.
+The live layout preview was configured in a physically separate copy of the already installed official VS Code 1.151.0. The current selected 1.151.1 source patch passes six focused static assertions; this is not the downstream binary, full upstream test suite or packaging acceptance. No native Windows fork build has yet been verified. The fork does not claim or assume access to the proprietary Visual Studio Marketplace.
 
 Upstream reference: https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code

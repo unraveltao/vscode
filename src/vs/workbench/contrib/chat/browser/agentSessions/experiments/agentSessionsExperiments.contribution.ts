@@ -12,12 +12,13 @@ import { AgentTitleBarStatusRendering } from './agentTitleBarStatusWidget.js';
 import { AgentTitleBarStatusService, IAgentTitleBarStatusService } from './agentTitleBarStatusService.js';
 import { Codicon } from '../../../../../../base/common/codicons.js';
 import { localize } from '../../../../../../nls.js';
-import { ContextKeyExpr } from '../../../../../../platform/contextkey/common/contextkey.js';
+import { ContextKeyExpr, IContextKeyService } from '../../../../../../platform/contextkey/common/contextkey.js';
 import { ProductQualityContext } from '../../../../../../platform/contextkey/common/contextkeys.js';
-import { InEditorZenModeContext } from '../../../../../common/contextkeys.js';
+import { InEditorZenModeContext, IsSessionsWindowContext } from '../../../../../common/contextkeys.js';
+import { IStatusbarService, IStatusbarEntryAccessor, StatusbarAlignment } from '../../../../../services/statusbar/browser/statusbar.js';
 import { ChatAgentLocation, ChatConfiguration } from '../../../common/constants.js';
 import { ChatContextKeys } from '../../../common/actions/chatContextKeys.js';
-import { Disposable, DisposableStore, IDisposable } from '../../../../../../base/common/lifecycle.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '../../../../../../base/common/lifecycle.js';
 import { IChatWidget, IChatWidgetService } from '../../chat.js';
 import { IConfigurationService } from '../../../../../../platform/configuration/common/configuration.js';
 import { IAgentSessionsService } from '../agentSessionsService.js';
@@ -287,9 +288,36 @@ MenuRegistry.appendMenuItem(MenuId.TitleBar, {
 			ChatContextKeys.Setup.hidden.negate(),
 		),
 		ContextKeyExpr.has('config.window.commandCenter').negate(),
+		ContextKeyExpr.notEquals(`config.${ChatConfiguration.AgentStatusEnabled}`, 'hidden'),
 	),
 	order: 1
 });
+
+// Give the minimal editor a visible chat entry without crowding the title bar.
+class UnravelChatStatusContribution extends Disposable implements IWorkbenchContribution {
+	static readonly ID = 'unravel.chatStatus';
+	private readonly entry = this._register(new MutableDisposable<IStatusbarEntryAccessor>());
+	constructor(
+		@IConfigurationService configurationService: IConfigurationService,
+		@IContextKeyService contextKeyService: IContextKeyService,
+		@IStatusbarService statusbarService: IStatusbarService,
+	) {
+		super();
+		const when = ContextKeyExpr.and(ChatContextKeys.supported, ChatContextKeys.Setup.hidden.negate(), IsSessionsWindowContext.negate());
+		const update = () => {
+			const visible = configurationService.getValue('window.commandCenter') === false && configurationService.getValue(ChatConfiguration.AgentStatusEnabled) === 'hidden' && contextKeyService.contextMatchesRules(when);
+			if (visible && !this.entry.value) {
+				this.entry.value = statusbarService.addEntry({ name: localize('unravel.chat', 'Chat'), text: '$(chat-sparkle)', ariaLabel: localize('unravel.chat.aria', 'Toggle Chat'), tooltip: localize('unravel.chat.tooltip', 'Toggle Chat'), command: 'workbench.action.chat.toggle' }, UnravelChatStatusContribution.ID, StatusbarAlignment.LEFT, 100000);
+			} else if (!visible) {
+				this.entry.clear();
+			}
+		};
+		this._register(configurationService.onDidChangeConfiguration(e => { if (e.affectsConfiguration('window.commandCenter') || e.affectsConfiguration(ChatConfiguration.AgentStatusEnabled)) { update(); } }));
+		this._register(contextKeyService.onDidChangeContext(update));
+		update();
+	}
+}
+registerWorkbenchContribution2(UnravelChatStatusContribution.ID, UnravelChatStatusContribution, WorkbenchPhase.AfterRestored);
 
 // Register a placeholder action to the submenu so it appears (required for submenus)
 MenuRegistry.appendMenuItem(MenuId.AgentsTitleBarControlMenu, {
